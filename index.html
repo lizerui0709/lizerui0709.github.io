@@ -46,7 +46,7 @@ body{
   word-break:normal;
 }
 
-/* 锁定滚动：用 dvh 兼容移动端地址栏 */
+/* 锁定滚动：兼容移动端动态视口 */
 body.locked{
   overflow:hidden;
   height:100vh;
@@ -195,7 +195,7 @@ body::after{
   border-bottom:1px solid rgba(242,237,228,.18);
   color:var(--ink);
   font-family:var(--sans);
-  font-size:16px;              /* 16px 避免 iOS 聚焦自动缩放 */
+  font-size:16px;              /* 16px 防止 iOS 聚焦自动缩放 */
   font-weight:300;
   letter-spacing:.08em;
   padding:10px 2px;
@@ -448,7 +448,7 @@ body::after{
   display:flex;
   gap:16px;
   align-items:baseline;
-  width:min(1180px,calc(100% - 48px));
+  width:min(1180px, calc(100% - 48px));
   margin:24px auto 0;
   font-size:clamp(14px,1.25vw,16px);
   line-height:1.8;
@@ -1172,8 +1172,7 @@ body::after{
     });
 
     /* ========== 6. 天数滚动 ========== */
-    /* 起始日期：2026-12-04（JS 月份从 0 开始，11 = 12 月） */
-    var startDate = new Date(2026, 11, 4, 0, 0, 0);
+    var startDate = new Date(2024, 2, 21, 0, 0, 0); /* 2024-03-21 */
     var totalDays = Math.floor((Date.now() - startDate.getTime()) / 86400000);
     if (!isFinite(totalDays) || totalDays < 0) totalDays = 0;
 
