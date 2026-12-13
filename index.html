@@ -27,6 +27,7 @@
 
 html{
   -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
   scroll-behavior:auto;
 }
 
@@ -41,9 +42,16 @@ body{
   -webkit-font-smoothing:antialiased;
   -moz-osx-font-smoothing:grayscale;
   overflow-x:hidden;
+  overflow-wrap:break-word;
+  word-break:normal;
 }
 
-body.locked{overflow:hidden;height:100vh;}
+/* 锁定滚动：用 dvh 兼容移动端地址栏 */
+body.locked{
+  overflow:hidden;
+  height:100vh;
+  height:100dvh;
+}
 
 img{display:block;max-width:100%;}
 a{color:inherit;}
@@ -69,7 +77,7 @@ body::after{
    通用版式
    ============================================================ */
 .wrap{
-  width:min(1180px,88vw);
+  width:min(1180px, calc(100% - 48px));
   margin:0 auto;
 }
 
@@ -108,8 +116,14 @@ body::after{
   z-index:100;
   display:grid;
   place-items:center;
-  padding:24px;
+  padding:
+    calc(24px + env(safe-area-inset-top, 0px))
+    calc(24px + env(safe-area-inset-right, 0px))
+    calc(24px + env(safe-area-inset-bottom, 0px))
+    calc(24px + env(safe-area-inset-left, 0px));
   background:var(--bg);
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
   transition:opacity 1s cubic-bezier(.22,1,.36,1),
              transform 1s cubic-bezier(.22,1,.36,1),
              filter 1s ease;
@@ -133,6 +147,7 @@ body::after{
 .gate-card{
   position:relative;
   width:min(400px,100%);
+  margin:auto;
   text-align:center;
 }
 
@@ -180,11 +195,14 @@ body::after{
   border-bottom:1px solid rgba(242,237,228,.18);
   color:var(--ink);
   font-family:var(--sans);
-  font-size:15px;
+  font-size:16px;              /* 16px 避免 iOS 聚焦自动缩放 */
   font-weight:300;
   letter-spacing:.08em;
   padding:10px 2px;
   outline:none;
+  border-radius:0;
+  -webkit-appearance:none;
+  appearance:none;
   caret-color:var(--gold);
   transition:border-color .45s ease;
 }
@@ -215,6 +233,8 @@ body::after{
   letter-spacing:.36em;
   text-transform:uppercase;
   cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
   transition:background .5s ease,border-color .5s ease,letter-spacing .5s ease;
 }
 .gate-btn:hover{
@@ -253,7 +273,7 @@ body::after{
   position:relative;
   height:100vh;
   height:100svh;
-  min-height:600px;
+  min-height:560px;
   display:grid;
   place-items:center;
   overflow:hidden;
@@ -292,8 +312,9 @@ body::after{
   position:relative;
   z-index:2;
   text-align:center;
-  padding:0 26px;
+  padding:0 clamp(20px,5vw,26px);
   will-change:transform,opacity;
+  max-width:100%;
 }
 
 .hero-for{
@@ -301,17 +322,18 @@ body::after{
   letter-spacing:.46em;
   text-transform:uppercase;
   color:var(--gold);
-  margin-bottom:clamp(22px,4vh,42px);
+  margin-bottom:clamp(20px,4vh,42px);
   font-weight:400;
 }
 
 .hero-title{
   font-family:var(--serif);
   font-weight:400;
-  font-size:clamp(36px,7.4vw,96px);
-  line-height:1.12;
+  font-size:clamp(34px,7.4vw,96px);
+  line-height:1.14;
   letter-spacing:-.01em;
   color:var(--ink);
+  word-break:keep-all;
 }
 .hero-title .amp{
   color:var(--gold);
@@ -320,7 +342,7 @@ body::after{
 }
 
 .hero-date{
-  margin-top:clamp(24px,4.5vh,42px);
+  margin-top:clamp(22px,4.5vh,42px);
   font-size:clamp(10px,1.05vw,12px);
   letter-spacing:.4em;
   color:rgba(242,237,228,.44);
@@ -330,7 +352,7 @@ body::after{
 .scroll-cue{
   position:absolute;
   left:50%;
-  bottom:clamp(26px,5vh,48px);
+  bottom:calc(clamp(24px,5vh,48px) + env(safe-area-inset-bottom, 0px));
   width:1px;
   height:58px;
   transform:translateX(-50%);
@@ -426,7 +448,7 @@ body::after{
   display:flex;
   gap:16px;
   align-items:baseline;
-  width:min(1180px,88vw);
+  width:min(1180px,calc(100% - 48px));
   margin:24px auto 0;
   font-size:clamp(14px,1.25vw,16px);
   line-height:1.8;
@@ -525,12 +547,13 @@ body::after{
   justify-content:center;
   font-family:var(--serif);
   font-weight:400;
-  font-size:clamp(78px,17vw,210px);
+  font-size:clamp(72px,17vw,210px);
   line-height:.96;
   letter-spacing:-.035em;
   color:var(--ink);
   margin:clamp(10px,2vh,20px) 0 clamp(20px,3.5vh,34px);
   font-variant-numeric:tabular-nums;
+  max-width:100%;
 }
 
 .big-num em{
@@ -540,7 +563,7 @@ body::after{
   font-size:clamp(11px,1.3vw,15px);
   letter-spacing:.32em;
   color:var(--gold);
-  margin-left:clamp(12px,1.6vw,20px);
+  margin-left:clamp(10px,1.6vw,20px);
   transform:translateY(-2px);
 }
 
@@ -548,6 +571,7 @@ body::after{
   font-size:clamp(12px,1.15vw,14px);
   letter-spacing:.16em;
   color:var(--faint);
+  padding:0 4px;
 }
 
 /* ============================================================
@@ -560,7 +584,9 @@ body::after{
   display:grid;
   place-items:center;
   text-align:center;
-  padding:clamp(110px,16vh,180px) 0 clamp(120px,18vh,200px);
+  padding:
+    clamp(100px,16vh,180px) 0
+    calc(clamp(110px,18vh,200px) + env(safe-area-inset-bottom, 0px));
   overflow:hidden;
 }
 .closing::before{
@@ -577,16 +603,18 @@ body::after{
   flex-direction:column;
   align-items:center;
   gap:clamp(22px,3.6vh,34px);
+  width:100%;
 }
 
 .closing-text{
   font-family:var(--serif);
   font-weight:400;
-  font-size:clamp(19px,2.5vw,32px);
+  font-size:clamp(18px,2.5vw,32px);
   line-height:1.88;
   color:rgba(242,237,228,.88);
   max-width:24em;
   letter-spacing:.01em;
+  padding:0 4px;
 }
 
 .sign{
@@ -607,41 +635,152 @@ body::after{
 }
 
 /* ============================================================
-   响应式
+   响应式 · 平板
+   ============================================================ */
+@media (max-width:1024px){
+  .wrap{width:calc(100% - 56px);}
+  .moment-cap{width:calc(100% - 56px);}
+}
+
+/* ============================================================
+   响应式 · 手机 / 平板竖屏
    ============================================================ */
 @media (max-width:768px){
-  .wrap{width:90vw;}
+  .wrap{width:calc(100% - 40px);}
+  .moment-cap{width:calc(100% - 40px);}
 
   .split{
     grid-template-columns:1fr;
-    gap:clamp(34px,6vh,48px);
+    gap:clamp(30px,6vh,48px);
   }
   .split-media{
     aspect-ratio:4/5;
-    max-height:60vh;
-    order:-1;          /* 手机上图片在前，读起来更像短片 */
+    max-height:56vh;
+    width:100%;
+    order:-1;              /* 手机上图片在前，读起来更像短片 */
   }
   .split-text p{max-width:none;}
 
   .moment-figure{
-    height:44vh;
-    min-height:250px;
+    height:42vh;
+    min-height:230px;
   }
-  .moment-cap{width:90vw;gap:12px;margin-top:18px;}
+  .moment-cap{gap:12px;margin-top:18px;}
 
   .timeline{padding-left:30px;}
   .tl-item::before{left:-30px;}
 
-  .closing{min-height:auto;padding:clamp(100px,18vh,150px) 0;}
+  .closing{min-height:auto;padding:clamp(80px,14vh,120px) 0 calc(clamp(90px,16vh,140px) + env(safe-area-inset-bottom, 0px));}
 
   .hero-title .amp{display:inline-block;margin:0 .1em;}
+
+  .chapter{padding:clamp(70px,11vh,120px) 0;}
+
+  .big-num em{letter-spacing:.26em;}
 }
 
-@media (max-width:420px){
+/* ============================================================
+   响应式 · 小尺寸手机
+   ============================================================ */
+@media (max-width:480px){
+  .wrap{width:calc(100% - 36px);}
+  .moment-cap{width:calc(100% - 36px);}
+
+  .gate{padding:24px 20px;}
   .gate-card{width:100%;}
-  .tl-text{font-size:17px;}
+
+  .hero{min-height:520px;}
+  .hero-title{font-size:clamp(30px,8.4vw,48px);line-height:1.2;}
+  .hero-for{letter-spacing:.36em;}
+  .hero-date{letter-spacing:.32em;}
+
+  .scroll-cue{height:46px;}
+
+  .eyebrow{letter-spacing:.3em;margin-bottom:18px;}
+
+  .big-num{font-size:clamp(62px,20vw,120px);}
+  .big-num em{font-size:11px;letter-spacing:.2em;margin-left:8px;}
+
+  .counter-sub{letter-spacing:.1em;line-height:1.9;}
+
+  .split-media{max-height:52vh;}
+
+  .timeline{padding-left:26px;}
+  .tl-item::before{left:-26px;width:10px;height:10px;}
+
+  .closing-text{font-size:18px;line-height:1.9;}
+  .sign{letter-spacing:.26em;}
 }
 
+/* ============================================================
+   响应式 · 极窄屏（≤360px）
+   ============================================================ */
+@media (max-width:360px){
+  .wrap{width:calc(100% - 30px);}
+  .moment-cap{width:calc(100% - 30px);}
+
+  .hero-title{font-size:28px;}
+  .hero-for{font-size:9.5px;letter-spacing:.3em;}
+  .hero-date{font-size:9.5px;letter-spacing:.26em;}
+
+  .h2{font-size:26px;}
+  .split-text p{font-size:14.5px;line-height:1.92;}
+  .split-text .lede{font-size:17px;}
+
+  .big-num{font-size:54px;}
+  .big-num em{font-size:10px;letter-spacing:.16em;margin-left:6px;}
+
+  .counter-sub{font-size:11.5px;letter-spacing:.06em;}
+
+  .timeline{padding-left:22px;}
+  .tl-item::before{left:-22px;width:9px;height:9px;}
+
+  .closing-text{font-size:16.5px;}
+  .sign{font-size:11px;}
+
+  .gate-title{font-size:24px;}
+  .gate-sub{font-size:12px;letter-spacing:.08em;}
+}
+
+/* ============================================================
+   响应式 · 横屏 / 矮屏（横屏手机、小笔记本）
+   ============================================================ */
+@media (max-height:640px) and (orientation:landscape){
+  .hero{
+    min-height:0;
+    height:100svh;
+    padding:32px 24px;
+  }
+  .hero-for{margin-bottom:14px;font-size:10px;}
+  .hero-title{font-size:clamp(26px,6.6vh,52px);line-height:1.18;}
+  .hero-date{margin-top:14px;font-size:10px;}
+  .scroll-cue{display:none;}
+
+  .chapter{padding:56px 0;}
+  .closing{min-height:0;padding:70px 0 80px;}
+  .split-media{max-height:62vh;}
+}
+
+/* 超矮屏（如小屏手机横屏 375 高）进一步压缩 */
+@media (max-height:480px) and (orientation:landscape){
+  .hero-title{font-size:clamp(22px,6.2vh,40px);}
+  .hero-for{margin-bottom:10px;}
+  .hero-date{margin-top:10px;}
+  .chapter{padding:44px 0;}
+}
+
+/* ============================================================
+   超大屏
+   ============================================================ */
+@media (min-width:1600px){
+  .wrap{width:min(1280px, calc(100% - 120px));}
+  .moment-cap{width:min(1280px, calc(100% - 120px));}
+  .hero-title{font-size:clamp(96px,6vw,120px);}
+}
+
+/* ============================================================
+   减少动效
+   ============================================================ */
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{
     animation-duration:.001ms !important;
@@ -666,12 +805,12 @@ body::after{
 
     <label class="field">
       <span>账号</span>
-      <input id="acc" type="text" inputmode="text" placeholder="account" autocomplete="username" spellcheck="false">
+      <input id="acc" type="text" inputmode="text" placeholder="account" autocomplete="username" spellcheck="false" autocapitalize="off">
     </label>
 
     <label class="field">
       <span>密码</span>
-      <input id="pwd" type="password" inputmode="numeric" placeholder="password" autocomplete="current-password">
+      <input id="pwd" type="password" inputmode="numeric" placeholder="password" autocomplete="current-password" maxlength="32">
     </label>
 
     <p class="gate-error" id="gateError">账号或密码不正确</p>
@@ -797,7 +936,7 @@ body::after{
 
   /* ---------------- 凭据 ---------------- */
   var ACCOUNT  = 'love';
-  var PASSWORD = '2024';
+  var PASSWORD = '1021';
 
   /* ---------------- DOM ---------------- */
   var gate    = document.getElementById('gate');
@@ -881,11 +1020,15 @@ body::after{
   function initSmoothScroll() {
     if (typeof Lenis === 'undefined') return null;
 
+    var isTouch = window.matchMedia('(hover: none)').matches;
+
     lenis = new Lenis({
-      lerp: 0.09,
+      lerp: isTouch ? 0.11 : 0.09,
       wheelMultiplier: 1,
-      touchMultiplier: 1.5,
-      smoothWheel: true
+      touchMultiplier: isTouch ? 1.2 : 1.5,
+      smoothWheel: true,
+      /* 移动端保留原生惯性，手感更自然 */
+      syncTouch: false
     });
 
     lenis.on('scroll', ScrollTrigger.update);
@@ -1029,7 +1172,8 @@ body::after{
     });
 
     /* ========== 6. 天数滚动 ========== */
-    var startDate = new Date(2024, 2, 21, 0, 0, 0); /* 2024-03-21 */
+    /* 起始日期：2026-12-04（JS 月份从 0 开始，11 = 12 月） */
+    var startDate = new Date(2026, 11, 4, 0, 0, 0);
     var totalDays = Math.floor((Date.now() - startDate.getTime()) / 86400000);
     if (!isFinite(totalDays) || totalDays < 0) totalDays = 0;
 
@@ -1074,15 +1218,25 @@ body::after{
     });
   }
 
-  /* 窗口尺寸变化时刷新触发点 */
+  /* 窗口尺寸变化时刷新触发点（含移动端地址栏收起/展开） */
   var resizeTimer = null;
-  window.addEventListener('resize', function () {
+  function refreshTriggers() {
     if (typeof ScrollTrigger === 'undefined' || !booted) return;
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(function () {
       ScrollTrigger.refresh();
     }, 220);
+  }
+
+  window.addEventListener('resize', refreshTriggers);
+  window.addEventListener('orientationchange', function () {
+    setTimeout(refreshTriggers, 320);
   });
+
+  /* 移动端地址栏高度变化时也刷新 */
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', refreshTriggers);
+  }
 
 })();
 </script>
