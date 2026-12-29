@@ -2,1241 +2,297 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>蒋平平 &amp; 罗宇清 — 一封情书</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gravitational Coalescence — 2027 · Beijing Time</title>
 <style>
-/* ============================================================
-   BASE
-   ============================================================ */
-:root{
-  --bg:#0E0D12;
-  --ink:#F2EDE4;
-  --gold:#D8B26E;
-  --dim:rgba(242,237,228,.66);
-  --faint:rgba(242,237,228,.34);
-  --serif:'Playfair Display',Georgia,'Times New Roman',serif;
-  --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
-}
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #08080a; }
+  canvas { display: block; width: 100vw; height: 100vh; }
 
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-
-html{
-  -webkit-text-size-adjust:100%;
-  text-size-adjust:100%;
-  scroll-behavior:auto;
-}
-
-body{
-  background:var(--bg);
-  color:var(--ink);
-  font-family:var(--sans);
-  font-weight:300;
-  font-size:16px;
-  line-height:1.8;
-  letter-spacing:.01em;
-  -webkit-font-smoothing:antialiased;
-  -moz-osx-font-smoothing:grayscale;
-  overflow-x:hidden;
-  overflow-wrap:break-word;
-  word-break:normal;
-}
-
-/* 锁定滚动：兼容移动端动态视口 */
-body.locked{
-  overflow:hidden;
-  height:100vh;
-  height:100dvh;
-}
-
-img{display:block;max-width:100%;}
-a{color:inherit;}
-::selection{background:rgba(216,178,110,.28);color:#fff;}
-
-::-webkit-scrollbar{width:8px;}
-::-webkit-scrollbar-track{background:#0E0D12;}
-::-webkit-scrollbar-thumb{background:#282631;border-radius:8px;}
-::-webkit-scrollbar-thumb:hover{background:#3a3746;}
-
-/* 胶片颗粒 */
-body::after{
-  content:'';
-  position:fixed;
-  inset:0;
-  z-index:50;
-  pointer-events:none;
-  opacity:.032;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-/* ============================================================
-   通用版式
-   ============================================================ */
-.wrap{
-  width:min(1180px, calc(100% - 48px));
-  margin:0 auto;
-}
-
-.eyebrow{
-  font-size:11px;
-  font-weight:400;
-  letter-spacing:.38em;
-  text-transform:uppercase;
-  color:var(--gold);
-  margin-bottom:22px;
-}
-
-.h2{
-  font-family:var(--serif);
-  font-weight:400;
-  font-size:clamp(30px,4.4vw,56px);
-  line-height:1.2;
-  letter-spacing:-.005em;
-  color:var(--ink);
-  margin-bottom:clamp(26px,4vh,42px);
-}
-
-.chapter{
-  position:relative;
-  padding:clamp(90px,15vh,175px) 0;
-}
-
-.chapter-head{margin-bottom:clamp(30px,5vh,50px);}
-
-/* ============================================================
-   登录闸门
-   ============================================================ */
-.gate{
-  position:fixed;
-  inset:0;
-  z-index:100;
-  display:grid;
-  place-items:center;
-  padding:
-    calc(24px + env(safe-area-inset-top, 0px))
-    calc(24px + env(safe-area-inset-right, 0px))
-    calc(24px + env(safe-area-inset-bottom, 0px))
-    calc(24px + env(safe-area-inset-left, 0px));
-  background:var(--bg);
-  overflow-y:auto;
-  -webkit-overflow-scrolling:touch;
-  transition:opacity 1s cubic-bezier(.22,1,.36,1),
-             transform 1s cubic-bezier(.22,1,.36,1),
-             filter 1s ease;
-}
-.gate.out{
-  opacity:0;
-  transform:scale(1.04);
-  filter:blur(6px);
-  pointer-events:none;
-}
-
-.gate-glow{
-  position:absolute;
-  inset:0;
-  pointer-events:none;
-  background:
-    radial-gradient(58% 46% at 50% 40%,rgba(216,178,110,.11),transparent 70%),
-    radial-gradient(40% 36% at 82% 78%,rgba(216,178,110,.05),transparent 72%);
-}
-
-.gate-card{
-  position:relative;
-  width:min(400px,100%);
-  margin:auto;
-  text-align:center;
-}
-
-.gate-kicker{
-  font-size:10px;
-  letter-spacing:.44em;
-  text-transform:uppercase;
-  color:rgba(242,237,228,.32);
-  margin-bottom:28px;
-}
-
-.gate-title{
-  font-family:var(--serif);
-  font-weight:400;
-  font-size:clamp(27px,4.6vw,36px);
-  letter-spacing:.04em;
-  line-height:1.3;
-  margin-bottom:14px;
-}
-
-.gate-sub{
-  font-size:13px;
-  color:rgba(242,237,228,.42);
-  letter-spacing:.12em;
-  margin-bottom:clamp(34px,6vh,50px);
-}
-
-.field{
-  display:block;
-  text-align:left;
-  margin-bottom:20px;
-}
-.field span{
-  display:block;
-  font-size:10px;
-  letter-spacing:.3em;
-  text-transform:uppercase;
-  color:rgba(242,237,228,.38);
-  margin-bottom:8px;
-}
-.field input{
-  width:100%;
-  background:transparent;
-  border:0;
-  border-bottom:1px solid rgba(242,237,228,.18);
-  color:var(--ink);
-  font-family:var(--sans);
-  font-size:16px;              /* 16px 防止 iOS 聚焦自动缩放 */
-  font-weight:300;
-  letter-spacing:.08em;
-  padding:10px 2px;
-  outline:none;
-  border-radius:0;
-  -webkit-appearance:none;
-  appearance:none;
-  caret-color:var(--gold);
-  transition:border-color .45s ease;
-}
-.field input::placeholder{color:rgba(242,237,228,.16);}
-.field input:focus{border-color:var(--gold);}
-
-.gate-error{
-  min-height:18px;
-  margin-top:16px;
-  font-size:12px;
-  letter-spacing:.1em;
-  color:#cf7a6a;
-  opacity:0;
-  transition:opacity .35s ease;
-}
-.gate-error.show{opacity:1;}
-
-.gate-btn{
-  width:100%;
-  margin-top:30px;
-  padding:16px 0;
-  background:transparent;
-  border:1px solid rgba(216,178,110,.38);
-  color:var(--gold);
-  font-family:var(--sans);
-  font-size:11px;
-  font-weight:400;
-  letter-spacing:.36em;
-  text-transform:uppercase;
-  cursor:pointer;
-  -webkit-tap-highlight-color:transparent;
-  touch-action:manipulation;
-  transition:background .5s ease,border-color .5s ease,letter-spacing .5s ease;
-}
-.gate-btn:hover{
-  background:rgba(216,178,110,.09);
-  border-color:rgba(216,178,110,.8);
-  letter-spacing:.42em;
-}
-.gate-btn:active{transform:translateY(1px);}
-
-@keyframes shake{
-  10%,90%{transform:translateX(-3px);}
-  20%,80%{transform:translateX(5px);}
-  30%,50%,70%{transform:translateX(-7px);}
-  40%,60%{transform:translateX(7px);}
-}
-.gate-card.shake{animation:shake .52s cubic-bezier(.36,.07,.19,.97) both;}
-
-/* ============================================================
-   站点容器
-   ============================================================ */
-.site{
-  opacity:0;
-  visibility:hidden;
-  transition:opacity .9s ease .1s,visibility 0s linear .1s;
-}
-.site.in{
-  opacity:1;
-  visibility:visible;
-  transition:opacity .9s ease,visibility 0s;
-}
-
-/* ============================================================
-   首屏
-   ============================================================ */
-.hero{
-  position:relative;
-  height:100vh;
-  height:100svh;
-  min-height:560px;
-  display:grid;
-  place-items:center;
-  overflow:hidden;
-}
-
-.hero-bg{position:absolute;inset:0;overflow:hidden;}
-.hero-bg img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  opacity:.30;
-  filter:grayscale(.55) contrast(1.06) brightness(.72);
-  transform:scale(1.06);
-  will-change:transform;
-}
-
-.hero-glow{
-  position:absolute;
-  inset:0;
-  pointer-events:none;
-  background:
-    radial-gradient(58% 52% at 50% 44%,rgba(216,178,110,.17),transparent 70%),
-    radial-gradient(42% 38% at 78% 18%,rgba(216,178,110,.07),transparent 72%);
-}
-
-.hero-vignette{
-  position:absolute;
-  inset:0;
-  pointer-events:none;
-  background:
-    radial-gradient(ellipse 78% 68% at 50% 50%,transparent 30%,rgba(14,13,18,.82) 78%,#0E0D12 100%),
-    linear-gradient(180deg,rgba(14,13,18,.42) 0%,rgba(14,13,18,.1) 42%,rgba(14,13,18,.92) 100%);
-}
-
-.hero-inner{
-  position:relative;
-  z-index:2;
-  text-align:center;
-  padding:0 clamp(20px,5vw,26px);
-  will-change:transform,opacity;
-  max-width:100%;
-}
-
-.hero-for{
-  font-size:clamp(10px,1.1vw,12px);
-  letter-spacing:.46em;
-  text-transform:uppercase;
-  color:var(--gold);
-  margin-bottom:clamp(20px,4vh,42px);
-  font-weight:400;
-}
-
-.hero-title{
-  font-family:var(--serif);
-  font-weight:400;
-  font-size:clamp(34px,7.4vw,96px);
-  line-height:1.14;
-  letter-spacing:-.01em;
-  color:var(--ink);
-  word-break:keep-all;
-}
-.hero-title .amp{
-  color:var(--gold);
-  font-style:italic;
-  margin:0 .14em;
-}
-
-.hero-date{
-  margin-top:clamp(22px,4.5vh,42px);
-  font-size:clamp(10px,1.05vw,12px);
-  letter-spacing:.4em;
-  color:rgba(242,237,228,.44);
-  font-weight:400;
-}
-
-.scroll-cue{
-  position:absolute;
-  left:50%;
-  bottom:calc(clamp(24px,5vh,48px) + env(safe-area-inset-bottom, 0px));
-  width:1px;
-  height:58px;
-  transform:translateX(-50%);
-  background:linear-gradient(180deg,transparent,rgba(216,178,110,.45));
-  overflow:hidden;
-  z-index:2;
-}
-.scroll-cue::after{
-  content:'';
-  position:absolute;
-  top:0;left:0;
-  width:1px;height:18px;
-  background:var(--gold);
-  animation:cue 2.8s cubic-bezier(.6,0,.4,1) infinite;
-}
-@keyframes cue{
-  0%{transform:translateY(-20px);opacity:0;}
-  35%{opacity:1;}
-  100%{transform:translateY(58px);opacity:0;}
-}
-
-/* ============================================================
-   章节一 · 分栏
-   ============================================================ */
-.split{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:clamp(40px,7vw,110px);
-  align-items:center;
-}
-
-.split-text p{
-  font-size:clamp(15px,1.32vw,17px);
-  line-height:1.98;
-  color:var(--dim);
-  margin-bottom:1.35em;
-  max-width:46ch;
-}
-.split-text p:last-child{margin-bottom:0;}
-
-.split-text .lede{
-  font-family:var(--serif);
-  font-style:italic;
-  font-size:clamp(19px,2.15vw,26px);
-  line-height:1.72;
-  color:var(--ink);
-  margin-bottom:1.1em;
-}
-
-.split-text .h2{margin-bottom:clamp(22px,3.4vh,34px);}
-
-.split-media{
-  position:relative;
-  overflow:hidden;
-  aspect-ratio:3/4;
-  background:#15141b;
-  border-radius:2px;
-}
-
-/* 视差图片公用 */
-[data-parallax]{
-  position:absolute;
-  top:-8%;
-  left:0;
-  width:100%;
-  height:116%;
-  object-fit:cover;
-  will-change:transform;
-  filter:grayscale(.32) contrast(1.04) brightness(.88);
-}
-
-/* ============================================================
-   章节二 · 三个瞬间
-   ============================================================ */
-.moments{
-  display:flex;
-  flex-direction:column;
-  gap:clamp(78px,13vh,150px);
-  margin-top:clamp(40px,7vh,80px);
-}
-
-.moment{position:relative;}
-
-.moment-figure{
-  position:relative;
-  overflow:hidden;
-  width:100%;
-  height:clamp(300px,66vh,720px);
-  background:#15141b;
-}
-
-.moment-cap{
-  display:flex;
-  gap:16px;
-  align-items:baseline;
-  width:min(1180px, calc(100% - 48px));
-  margin:24px auto 0;
-  font-size:clamp(14px,1.25vw,16px);
-  line-height:1.8;
-  color:rgba(242,237,228,.66);
-  letter-spacing:.01em;
-}
-.moment-cap .num{
-  flex:none;
-  font-family:var(--serif);
-  font-style:italic;
-  font-size:14px;
-  letter-spacing:.12em;
-  color:var(--gold);
-}
-
-/* ============================================================
-   章节三 · 时间线
-   ============================================================ */
-.timeline{
-  position:relative;
-  padding-left:38px;
-  margin-top:clamp(34px,5vh,56px);
-}
-
-.timeline-line{
-  position:absolute;
-  left:5px;
-  top:8px;
-  bottom:8px;
-  width:1px;
-  transform-origin:top center;
-  transform:scaleY(0);
-  background:linear-gradient(180deg,var(--gold) 0%,rgba(216,178,110,.5) 60%,rgba(216,178,110,.08) 100%);
-}
-
-.tl-item{
-  position:relative;
-  padding-bottom:clamp(38px,6.5vh,62px);
-  opacity:.34;
-  transition:opacity .9s cubic-bezier(.22,1,.36,1);
-}
-.tl-item:last-child{padding-bottom:0;}
-.tl-item.on{opacity:1;}
-
-.tl-item::before{
-  content:'';
-  position:absolute;
-  left:-38px;
-  top:8px;
-  width:11px;
-  height:11px;
-  border-radius:50%;
-  border:1px solid rgba(242,237,228,.24);
-  background:var(--bg);
-  transition:background .8s cubic-bezier(.22,1,.36,1),
-             border-color .8s cubic-bezier(.22,1,.36,1),
-             box-shadow .9s cubic-bezier(.22,1,.36,1);
-}
-.tl-item.on::before{
-  background:var(--gold);
-  border-color:var(--gold);
-  box-shadow:0 0 0 4px rgba(216,178,110,.11),0 0 20px rgba(216,178,110,.55);
-}
-
-.tl-date{
-  font-size:11px;
-  letter-spacing:.3em;
-  text-transform:uppercase;
-  color:var(--gold);
-  margin-bottom:9px;
-  font-weight:400;
-}
-
-.tl-text{
-  font-family:var(--serif);
-  font-size:clamp(18px,2vw,24px);
-  line-height:1.62;
-  color:var(--ink);
-  letter-spacing:.005em;
-}
-
-/* ============================================================
-   章节四 · 天数
-   ============================================================ */
-.counter{text-align:center;}
-
-.counter-inner{
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-}
-
-.big-num{
-  display:flex;
-  align-items:baseline;
-  justify-content:center;
-  font-family:var(--serif);
-  font-weight:400;
-  font-size:clamp(72px,17vw,210px);
-  line-height:.96;
-  letter-spacing:-.035em;
-  color:var(--ink);
-  margin:clamp(10px,2vh,20px) 0 clamp(20px,3.5vh,34px);
-  font-variant-numeric:tabular-nums;
-  max-width:100%;
-}
-
-.big-num em{
-  font-style:normal;
-  font-family:var(--sans);
-  font-weight:300;
-  font-size:clamp(11px,1.3vw,15px);
-  letter-spacing:.32em;
-  color:var(--gold);
-  margin-left:clamp(10px,1.6vw,20px);
-  transform:translateY(-2px);
-}
-
-.counter-sub{
-  font-size:clamp(12px,1.15vw,14px);
-  letter-spacing:.16em;
-  color:var(--faint);
-  padding:0 4px;
-}
-
-/* ============================================================
-   结尾
-   ============================================================ */
-.closing{
-  position:relative;
-  min-height:100vh;
-  min-height:100svh;
-  display:grid;
-  place-items:center;
-  text-align:center;
-  padding:
-    clamp(100px,16vh,180px) 0
-    calc(clamp(110px,18vh,200px) + env(safe-area-inset-bottom, 0px));
-  overflow:hidden;
-}
-.closing::before{
-  content:'';
-  position:absolute;
-  inset:0;
-  pointer-events:none;
-  background:radial-gradient(52% 42% at 50% 52%,rgba(216,178,110,.10),transparent 72%);
-}
-
-.closing-inner{
-  position:relative;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:clamp(22px,3.6vh,34px);
-  width:100%;
-}
-
-.closing-text{
-  font-family:var(--serif);
-  font-weight:400;
-  font-size:clamp(18px,2.5vw,32px);
-  line-height:1.88;
-  color:rgba(242,237,228,.88);
-  max-width:24em;
-  letter-spacing:.01em;
-  padding:0 4px;
-}
-
-.sign{
-  margin-top:clamp(16px,3vh,28px);
-  font-size:12px;
-  letter-spacing:.34em;
-  color:var(--gold);
-  text-transform:uppercase;
-}
-
-.heart{
-  width:14px;
-  height:14px;
-  margin-top:clamp(6px,1.4vh,14px);
-  fill:var(--gold);
-  opacity:.78;
-  will-change:transform;
-}
-
-/* ============================================================
-   响应式 · 平板
-   ============================================================ */
-@media (max-width:1024px){
-  .wrap{width:calc(100% - 56px);}
-  .moment-cap{width:calc(100% - 56px);}
-}
-
-/* ============================================================
-   响应式 · 手机 / 平板竖屏
-   ============================================================ */
-@media (max-width:768px){
-  .wrap{width:calc(100% - 40px);}
-  .moment-cap{width:calc(100% - 40px);}
-
-  .split{
-    grid-template-columns:1fr;
-    gap:clamp(30px,6vh,48px);
+  #hud {
+    position: fixed; inset: 0;
+    display: grid; place-content: center;
+    text-align: center; pointer-events: none;
   }
-  .split-media{
-    aspect-ratio:4/5;
-    max-height:56vh;
-    width:100%;
-    order:-1;              /* 手机上图片在前，读起来更像短片 */
+
+  #clock {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: clamp(34px, 6vw, 84px);
+    letter-spacing: 0.14em;
+    color: #e8dcc2;
+    text-shadow: 0 0 40px rgba(201, 169, 110, 0.25);
   }
-  .split-text p{max-width:none;}
+  #clock .sep { opacity: 0.3; margin: 0 0.35em; }
 
-  .moment-figure{
-    height:42vh;
-    min-height:230px;
+  #date {
+    margin-top: 0.8em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: clamp(11px, 1.3vw, 15px);
+    letter-spacing: 0.32em;
+    color: #e8dcc2;
+    opacity: 0.7;
   }
-  .moment-cap{gap:12px;margin-top:18px;}
 
-  .timeline{padding-left:30px;}
-  .tl-item::before{left:-30px;}
-
-  .closing{min-height:auto;padding:clamp(80px,14vh,120px) 0 calc(clamp(90px,16vh,140px) + env(safe-area-inset-bottom, 0px));}
-
-  .hero-title .amp{display:inline-block;margin:0 .1em;}
-
-  .chapter{padding:clamp(70px,11vh,120px) 0;}
-
-  .big-num em{letter-spacing:.26em;}
-}
-
-/* ============================================================
-   响应式 · 小尺寸手机
-   ============================================================ */
-@media (max-width:480px){
-  .wrap{width:calc(100% - 36px);}
-  .moment-cap{width:calc(100% - 36px);}
-
-  .gate{padding:24px 20px;}
-  .gate-card{width:100%;}
-
-  .hero{min-height:520px;}
-  .hero-title{font-size:clamp(30px,8.4vw,48px);line-height:1.2;}
-  .hero-for{letter-spacing:.36em;}
-  .hero-date{letter-spacing:.32em;}
-
-  .scroll-cue{height:46px;}
-
-  .eyebrow{letter-spacing:.3em;margin-bottom:18px;}
-
-  .big-num{font-size:clamp(62px,20vw,120px);}
-  .big-num em{font-size:11px;letter-spacing:.2em;margin-left:8px;}
-
-  .counter-sub{letter-spacing:.1em;line-height:1.9;}
-
-  .split-media{max-height:52vh;}
-
-  .timeline{padding-left:26px;}
-  .tl-item::before{left:-26px;width:10px;height:10px;}
-
-  .closing-text{font-size:18px;line-height:1.9;}
-  .sign{letter-spacing:.26em;}
-}
-
-/* ============================================================
-   响应式 · 极窄屏（≤360px）
-   ============================================================ */
-@media (max-width:360px){
-  .wrap{width:calc(100% - 30px);}
-  .moment-cap{width:calc(100% - 30px);}
-
-  .hero-title{font-size:28px;}
-  .hero-for{font-size:9.5px;letter-spacing:.3em;}
-  .hero-date{font-size:9.5px;letter-spacing:.26em;}
-
-  .h2{font-size:26px;}
-  .split-text p{font-size:14.5px;line-height:1.92;}
-  .split-text .lede{font-size:17px;}
-
-  .big-num{font-size:54px;}
-  .big-num em{font-size:10px;letter-spacing:.16em;margin-left:6px;}
-
-  .counter-sub{font-size:11.5px;letter-spacing:.06em;}
-
-  .timeline{padding-left:22px;}
-  .tl-item::before{left:-22px;width:9px;height:9px;}
-
-  .closing-text{font-size:16.5px;}
-  .sign{font-size:11px;}
-
-  .gate-title{font-size:24px;}
-  .gate-sub{font-size:12px;letter-spacing:.08em;}
-}
-
-/* ============================================================
-   响应式 · 横屏 / 矮屏（横屏手机、小笔记本）
-   ============================================================ */
-@media (max-height:640px) and (orientation:landscape){
-  .hero{
-    min-height:0;
-    height:100svh;
-    padding:32px 24px;
+  #tz {
+    margin-top: 1.4em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: clamp(9px, 1vw, 12px);
+    letter-spacing: 0.42em;
+    color: #c9a96e;
+    opacity: 0.55;
   }
-  .hero-for{margin-bottom:14px;font-size:10px;}
-  .hero-title{font-size:clamp(26px,6.6vh,52px);line-height:1.18;}
-  .hero-date{margin-top:14px;font-size:10px;}
-  .scroll-cue{display:none;}
 
-  .chapter{padding:56px 0;}
-  .closing{min-height:0;padding:70px 0 80px;}
-  .split-media{max-height:62vh;}
-}
-
-/* 超矮屏（如小屏手机横屏 375 高）进一步压缩 */
-@media (max-height:480px) and (orientation:landscape){
-  .hero-title{font-size:clamp(22px,6.2vh,40px);}
-  .hero-for{margin-bottom:10px;}
-  .hero-date{margin-top:10px;}
-  .chapter{padding:44px 0;}
-}
-
-/* ============================================================
-   超大屏
-   ============================================================ */
-@media (min-width:1600px){
-  .wrap{width:min(1280px, calc(100% - 120px));}
-  .moment-cap{width:min(1280px, calc(100% - 120px));}
-  .hero-title{font-size:clamp(96px,6vw,120px);}
-}
-
-/* ============================================================
-   减少动效
-   ============================================================ */
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{
-    animation-duration:.001ms !important;
-    animation-iteration-count:1 !important;
-    transition-duration:.001ms !important;
+  #hint {
+    position: fixed; left: 50%; bottom: 28px;
+    transform: translateX(-50%);
+    font-family: ui-monospace, monospace;
+    font-size: 10px; letter-spacing: 0.3em;
+    color: #c9a96e; opacity: 0.35;
+    pointer-events: none;
   }
-}
 </style>
 </head>
+<body>
+<canvas id="scene"></canvas>
 
-<body class="locked">
-
-<!-- ============================================================
-     登录闸门
-     ============================================================ -->
-<div class="gate" id="gate">
-  <div class="gate-glow"></div>
-  <form class="gate-card" id="gateForm" autocomplete="off" novalidate>
-    <p class="gate-kicker">Private Letter</p>
-    <h1 class="gate-title">此信仅你可见</h1>
-    <p class="gate-sub">请输入通行密钥</p>
-
-    <label class="field">
-      <span>账号</span>
-      <input id="acc" type="text" inputmode="text" placeholder="account" autocomplete="username" spellcheck="false" autocapitalize="off">
-    </label>
-
-    <label class="field">
-      <span>密码</span>
-      <input id="pwd" type="password" inputmode="numeric" placeholder="password" autocomplete="current-password" maxlength="32">
-    </label>
-
-    <p class="gate-error" id="gateError">账号或密码不正确</p>
-
-    <button class="gate-btn" type="submit">进 入</button>
-  </form>
+<div id="hud">
+  <div id="clock">
+    <span id="ch">--</span><span class="sep">:</span><span id="cm">--</span><span class="sep">:</span><span id="cs">--</span>
+  </div>
+  <div id="date">---- -- --</div>
+  <div id="tz">BEIJING TIME · UTC+8</div>
 </div>
 
-<!-- ============================================================
-     正文
-     ============================================================ -->
-<main class="site" id="site">
-
-  <!-- ---------- 首屏 ---------- -->
-  <header class="hero" id="hero">
-    <div class="hero-bg">
-      <img src="11.jpg" alt="">
-    </div>
-    <div class="hero-glow"></div>
-    <div class="hero-vignette"></div>
-
-    <div class="hero-inner">
-      <p class="hero-for">For 罗宇清</p>
-      <h1 class="hero-title">蒋平平 <span class="amp">&amp;</span> 罗宇清</h1>
-      <p class="hero-date">2026 · 12 · 4</p>
-    </div>
-
-    <div class="scroll-cue" aria-hidden="true"></div>
-  </header>
-
-  <!-- ---------- 章节一 ---------- -->
-  <section class="chapter" id="ch1">
-    <div class="wrap split">
-
-      <div class="split-text" data-reveal-group>
-        <p class="eyebrow" data-reveal>Chapter One</p>
-        <h2 class="h2" data-reveal>我们开始的地方</h2>
-        <p class="lede" data-reveal>那是一个安静的夜晚</p>
-        <p data-reveal>我原本只是路过。我们只是一时的无聊</p>
-        <p data-reveal>我一直觉得，故事的开头往往并不特别。特别的是后来——我们把它反复想起，一遍一遍地擦亮，直到它变成一个小小的、只属于我们的光源。</p>
-        <p data-reveal>所以我把那天记了下来</p>
-      </div>
-
-      <figure class="split-media">
-        <img data-parallax src="22.jpg" alt="">
-      </figure>
-
-    </div>
-  </section>
-
-  <!-- ---------- 章节二 ---------- -->
-  <section class="chapter" id="ch2">
-    <div class="wrap">
-      <div class="chapter-head" data-reveal-group>
-        <p class="eyebrow" data-reveal>Chapter Two</p>
-        <h2 class="h2" data-reveal>三个瞬间</h2>
-      </div>
-    </div>
-
-    <div class="moments">
-
-      <!-- 三个瞬间的内容已按要求移除 -->
-
-    </div>
-  </section>
-
-  <!-- ---------- 章节三 ---------- -->
-  <section class="chapter" id="ch3">
-    <div class="wrap">
-      <div class="chapter-head" data-reveal-group>
-        <p class="eyebrow" data-reveal>Chapter Three</p>
-        <h2 class="h2" data-reveal>时间线</h2>
-      </div>
-
-      <div class="timeline">
-        <span class="timeline-line" aria-hidden="true"></span>
-
-        <!-- 时间线条目已按要求移除 -->
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ---------- 章节四 ---------- -->
-  <section class="chapter counter" id="ch4">
-    <div class="wrap counter-inner" data-reveal-group>
-      <p class="eyebrow" data-reveal>Chapter Four</p>
-      <h2 class="h2" data-reveal>我们已经在一起</h2>
-
-      <div class="big-num" data-reveal>
-        <span id="days">10</span><em>天</em>
-      </div>
-
-      <p class="counter-sub" data-reveal>从 2026 年 12 月 4 日算起 · 每一天都算数</p>
-    </div>
-  </section>
-
-  <!-- ---------- 结尾 ---------- -->
-  <section class="closing" id="end">
-    <div class="wrap closing-inner" data-reveal-group>
-      <p class="closing-text" data-reveal>如果时间是一条很长的路，<br>我希望每一个转弯处都有你。</p>
-      <p class="closing-text" data-reveal>谢谢你，愿意把那些普通的日子，<br>过成值得纪念的样子。</p>
-      <p class="sign" data-reveal>—— 蒋平平</p>
-
-      <svg class="heart" data-reveal viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-      </svg>
-    </div>
-  </section>
-
-</main>
-
-<!-- ============================================================
-     脚本
-     ============================================================ -->
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<div id="hint">MOVE TO PERTURB THE FIELD</div>
 
 <script>
-(function () {
+(() => {
   'use strict';
 
-  /* ---------------- 凭据 ---------------- */
-  var ACCOUNT  = 'love';
-  var PASSWORD = '1021';
+  const cvs   = document.getElementById('scene');
+  const ctx   = cvs.getContext('2d', { alpha: false });
+  const elH   = document.getElementById('ch');
+  const elM   = document.getElementById('cm');
+  const elS   = document.getElementById('cs');
+  const elDate = document.getElementById('date');
 
-  /* ---------------- DOM ---------------- */
-  var gate    = document.getElementById('gate');
-  var site    = document.getElementById('site');
-  var form    = document.getElementById('gateForm');
-  var accEl   = document.getElementById('acc');
-  var pwdEl   = document.getElementById('pwd');
-  var errEl   = document.getElementById('gateError');
-  var cardEl  = document.querySelector('.gate-card');
+  // ---------- 时间基准（全部用 UTC 毫秒，与系统时区无关） ----------
+  // 北京时间 2027-01-01 00:00:00 = UTC 2026-12-31 16:00:00
+  const NEW_YEAR_UTC = Date.UTC(2026, 11, 31, 16, 0, 0);
 
-  var booted = false;
-  var lenis  = null;
+  const IS_DEMO       = new URLSearchParams(location.search).has('demo');
+  const COALESCE_LEAD = 9000;                 // 提前 9 秒开始聚合
+  const DEMO_START    = Date.now();
+  const DEMO_DURATION = 9000;                 // ?demo 时：9 秒内聚合完毕
 
-  /* ---------------- 登录 ---------------- */
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-
-    var a = (accEl.value || '').trim();
-    var p = (pwdEl.value || '').trim();
-
-    if (a === ACCOUNT && p === PASSWORD) {
-      unlock();
-    } else {
-      errEl.classList.add('show');
-      cardEl.classList.remove('shake');
-      void cardEl.offsetWidth;   /* 重启动画 */
-      cardEl.classList.add('shake');
-      pwdEl.value = '';
-      pwdEl.focus();
-    }
+  // ---------- 北京时间格式化（不依赖本地时区） ----------
+  const bjFmt = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Shanghai',
+    hour12: false,
+    year:  'numeric',
+    month: '2-digit',
+    day:   '2-digit',
+    hour:  '2-digit',
+    minute:'2-digit',
+    second:'2-digit'
   });
 
-  /* 输入时清除错误提示 */
-  [accEl, pwdEl].forEach(function (el) {
-    el.addEventListener('input', function () {
-      errEl.classList.remove('show');
-    });
-  });
-
-  function unlock() {
-    if (booted) return;
-    booted = true;
-
-    errEl.classList.remove('show');
-    document.body.classList.remove('locked');
-
-    site.classList.add('in');
-    gate.classList.add('out');
-
-    window.setTimeout(function () {
-      gate.style.display = 'none';
-    }, 1100);
-
-    /* 等两帧，确保布局可测量 */
-    requestAnimationFrame(function () {
-      requestAnimationFrame(boot);
-    });
+  function getBeijingParts() {
+    const out = {};
+    for (const p of bjFmt.formatToParts(new Date())) out[p.type] = p.value;
+    return out;
   }
 
-  /* ---------------- 启动动画 ---------------- */
-  function boot() {
-    if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
-      /* 没有 GSAP 时至少保证内容可见 */
-      document.querySelectorAll('[data-reveal]').forEach(function (el) {
-        el.style.opacity = 1;
-      });
+  // ---------- 状态 ----------
+  let W = 0, H = 0, DPR = 1;
+  const YEAR            = '2027';
+  const GOLD            = '201,169,110';
+  const PARTICLE_COUNT  = 1600;
+  const targetPositions = [];
+  const particles       = [];
+  const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const rand = (a, b) => a + Math.random() * (b - a);
+
+  // ---------- 把 "2027" 采样成目标点 ----------
+  function buildTargets() {
+    targetPositions.length = 0;
+    const off = document.createElement('canvas');
+    off.width = W; off.height = H;
+    const octx = off.getContext('2d', { willReadFrequently: true });
+
+    const fontSize = Math.min(W * 0.27, H * 0.42);
+    octx.font = `700 ${fontSize}px Georgia, "Times New Roman", serif`;
+    octx.textAlign = 'center';
+    octx.textBaseline = 'middle';
+    octx.fillStyle = '#fff';
+    octx.fillText(YEAR, W / 2, H * 0.5);
+
+    const data = octx.getImageData(0, 0, W, H).data;
+    const step = Math.max(5, Math.round(fontSize / 28));
+
+    for (let y = 0; y < H; y += step) {
+      const row = y * W * 4;
+      for (let x = 0; x < W; x += step) {
+        if (data[row + x * 4 + 3] > 128) targetPositions.push({ x, y });
+      }
+    }
+  }
+
+  // ---------- 粒子 ----------
+  class Particle {
+    constructor() { this.init(); }
+    init() {
+      const ang = Math.random() * Math.PI * 2;
+      const rad = Math.max(W, H) * rand(0.55, 1.35);
+      this.x = W / 2 + Math.cos(ang) * rad;
+      this.y = H / 2 + Math.sin(ang) * rad;
+      this.vx = rand(-0.15, 0.15);
+      this.vy = rand(-0.15, 0.15);
+      this.size  = rand(0.7, 2.1);
+      this.phase = rand(0, Math.PI * 2);
+      this.assignTarget();
+    }
+    assignTarget() {
+      if (!targetPositions.length) return;
+      const t = targetPositions[(Math.random() * targetPositions.length) | 0];
+      this.tx = t.x; this.ty = t.y;
+    }
+    update(t, mode, mouse) {
+      const n = Math.sin(this.x * 0.005 + t * 0.00022 + this.phase) *
+                Math.cos(this.y * 0.005 - t * 0.00018 + this.phase * 0.7);
+      this.vx += n * 0.03;
+      this.vy += n * 0.03;
+
+      const pull = mode === 'coalesce' ? 0.014
+                 : mode === 'drift'    ? 0.0045
+                                       : 0.0012;
+      this.vx += (this.tx - this.x) * pull;
+      this.vy += (this.ty - this.y) * pull;
+
+      if (mode === 'drift') {
+        this.vx += (this.x - W / 2) * 0.00018;
+        this.vy += (this.y - H / 2) * 0.00018;
+      }
+
+      if (mouse.active) {
+        const dx = this.x - mouse.x, dy = this.y - mouse.y;
+        const d2 = dx * dx + dy * dy;
+        const R  = 150 * 150;
+        if (d2 < R && d2 > 0.01) {
+          const f = (1 - d2 / R) * 1.1;
+          const d = Math.sqrt(d2);
+          this.vx += (dx / d) * f;
+          this.vy += (dy / d) * f;
+        }
+      }
+
+      this.vx *= 0.92; this.vy *= 0.92;
+      this.x  += this.vx; this.y  += this.vy;
+    }
+    draw(alpha) {
+      ctx.fillStyle = `rgba(${GOLD},${alpha})`;
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  // ---------- 静态降级 ----------
+  function drawStaticYear() {
+    ctx.fillStyle = '#08080a';
+    ctx.fillRect(0, 0, W, H);
+    const fontSize = Math.min(W * 0.27, H * 0.42);
+    ctx.font = `700 ${fontSize}px Georgia, "Times New Roman", serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#c9a96e';
+    ctx.fillText(YEAR, W / 2, H / 2);
+  }
+
+  // ---------- 尺寸 ----------
+  function resize() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    cvs.width  = Math.floor(W * DPR);
+    cvs.height = Math.floor(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+    buildTargets();
+
+    if (REDUCED) { drawStaticYear(); return; }
+
+    if (particles.length === 0) {
+      for (let i = 0; i < PARTICLE_COUNT; i++) particles.push(new Particle());
+    } else {
+      particles.forEach(p => p.assignTarget());
+    }
+  }
+
+  // ---------- 鼠标 ----------
+  const mouse = { x: 0, y: 0, active: false };
+  window.addEventListener('pointermove', e => {
+    mouse.x = e.clientX; mouse.y = e.clientY; mouse.active = true;
+  });
+  window.addEventListener('pointerleave', () => { mouse.active = false; });
+
+  // ---------- 时钟 + 状态机 ----------
+  let mode = 'idle';
+  let lastSecond = -1;
+
+  function updateClock() {
+    const sec = Math.floor(Date.now() / 1000);
+    if (sec === lastSecond) return;
+    lastSecond = sec;
+
+    const p = getBeijingParts();
+    elH.textContent = p.hour;
+    elM.textContent = p.minute;
+    elS.textContent = p.second;
+    elDate.textContent = `${p.year}-${p.month}-${p.day}`;
+  }
+
+  function updateMode() {
+    if (IS_DEMO) {
+      const elapsed = Date.now() - DEMO_START;
+      mode = elapsed < DEMO_DURATION ? 'coalesce' : 'drift';
       return;
     }
-
-    gsap.registerPlugin(ScrollTrigger);
-
-    initSmoothScroll();
-    buildAnimations();
-
-    window.setTimeout(function () {
-      ScrollTrigger.refresh();
-    }, 320);
+    const remain = NEW_YEAR_UTC - Date.now();
+    if (remain <= 0)                 mode = 'drift';
+    else if (remain <= COALESCE_LEAD) mode = 'coalesce';
+    else                              mode = 'idle';
   }
 
-  /* ---------------- Lenis 平滑滚动 ---------------- */
-  function initSmoothScroll() {
-    if (typeof Lenis === 'undefined') return null;
+  // ---------- 主循环 ----------
+  function frame(now) {
+    ctx.fillStyle = '#08080a';
+    ctx.fillRect(0, 0, W, H);
 
-    var isTouch = window.matchMedia('(hover: none)').matches;
+    updateClock();
+    updateMode();
 
-    lenis = new Lenis({
-      lerp: isTouch ? 0.11 : 0.09,
-      wheelMultiplier: 1,
-      touchMultiplier: isTouch ? 1.2 : 1.5,
-      smoothWheel: true,
-      /* 移动端保留原生惯性，手感更自然 */
-      syncTouch: false
-    });
-
-    lenis.on('scroll', ScrollTrigger.update);
-
-    gsap.ticker.add(function (time) {
-      lenis.raf(time * 1000);
-    });
-    gsap.ticker.lagSmoothing(0);
-
-    return lenis;
-  }
-
-  /* ---------------- 所有滚动动效 ---------------- */
-  function buildAnimations() {
-
-    /* ========== 1. 首屏入场 ========== */
-    var heroTl = gsap.timeline({ delay: 0.15 });
-
-    heroTl
-      .from('.hero-for', {
-        y: 16, opacity: 0, duration: 1.1, ease: 'power2.out'
-      })
-      .from('.hero-title', {
-        y: 26, opacity: 0, duration: 1.6, ease: 'power3.out'
-      }, '-=0.82')
-      .from('.hero-date', {
-        y: 16, opacity: 0, duration: 1.1, ease: 'power2.out'
-      }, '-=1.05')
-      .from('.scroll-cue', {
-        opacity: 0, duration: 1.2, ease: 'power1.out'
-      }, '-=0.75');
-
-    /* 首屏轻微缩放 + 上浮淡出 */
-    gsap.to('.hero-inner', {
-      scale: 1.08,
-      opacity: 0,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: '.hero',
-        start: 'top top',
-        end: 'bottom top',
-        scrub: true
-      }
-    });
-
-    /* 首屏背景缓慢推近 */
-    gsap.fromTo('.hero-bg img',
-      { scale: 1.06, yPercent: 0 },
-      {
-        scale: 1.18,
-        yPercent: 5,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '.hero',
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true
-        }
-      }
-    );
-
-    /* ========== 2. 文字逐行出现 ========== */
-    gsap.utils.toArray('[data-reveal-group]').forEach(function (group) {
-      var items = group.querySelectorAll('[data-reveal]');
-      if (!items.length) return;
-
-      gsap.timeline({
-        scrollTrigger: {
-          trigger: group,
-          start: 'top 84%',
-          once: true
-        }
-      }).from(items, {
-        y: 42,
-        opacity: 0,
-        duration: 1.15,
-        ease: 'power2.out',
-        stagger: 0.11
-      });
-    });
-
-    /* ========== 3. 图片视差 ========== */
-    gsap.utils.toArray('[data-parallax]').forEach(function (img) {
-      var wrapEl = img.parentElement;
-      if (!wrapEl) return;
-
-      gsap.fromTo(img,
-        { yPercent: -5 },
-        {
-          yPercent: 5,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: wrapEl,
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: true
-          }
-        }
-      );
-    });
-
-    /* ========== 4. 三个瞬间 · 从下方淡入 ========== */
-    gsap.utils.toArray('.moment').forEach(function (m) {
-      gsap.from(m, {
-        y: 84,
-        opacity: 0,
-        duration: 1.4,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: m,
-          start: 'top 86%',
-          once: true
-        }
-      });
-    });
-
-    /* ========== 5. 时间线逐条点亮 ========== */
-    gsap.fromTo('.timeline-line',
-      { scaleY: 0 },
-      {
-        scaleY: 1,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '.timeline',
-          start: 'top 72%',
-          end: 'bottom 65%',
-          scrub: true
-        }
-      }
-    );
-
-    gsap.utils.toArray('.tl-item').forEach(function (item) {
-      ScrollTrigger.create({
-        trigger: item,
-        start: 'top 84%',
-        once: true,
-        onEnter: function () {
-          item.classList.add('on');
-        }
-      });
-    });
-
-    /* ========== 6. 天数滚动 ========== */
-    var startDate = new Date(2024, 2, 21, 0, 0, 0); /* 2024-03-21 */
-    var totalDays = Math.floor((Date.now() - startDate.getTime()) / 86400000);
-    if (!isFinite(totalDays) || totalDays < 0) totalDays = 0;
-
-    var daysEl = document.getElementById('days');
-    var counterObj = { v: 0 };
-    var counterDone = false;
-
-    if (daysEl) {
-      daysEl.textContent = '0';
-
-      ScrollTrigger.create({
-        trigger: '#ch4',
-        start: 'top 74%',
-        once: true,
-        onEnter: function () {
-          if (counterDone) return;
-          counterDone = true;
-
-          gsap.to(counterObj, {
-            v: totalDays,
-            duration: 2.6,
-            ease: 'power3.out',
-            onUpdate: function () {
-              daysEl.textContent = Math.floor(counterObj.v);
-            },
-            onComplete: function () {
-              daysEl.textContent = totalDays;
-            }
-          });
-        }
-      });
+    const alpha = mode === 'coalesce' ? 0.72 : mode === 'drift' ? 0.6 : 0.32;
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      p.update(now, mode, mouse);
+      p.draw(alpha);
     }
-
-    /* ========== 7. 结尾爱心轻微呼吸 ========== */
-    gsap.to('.heart', {
-      scale: 1.16,
-      duration: 2.4,
-      ease: 'sine.inOut',
-      yoyo: true,
-      repeat: -1,
-      delay: 1
-    });
+    requestAnimationFrame(frame);
   }
 
-  /* 窗口尺寸变化时刷新触发点（含移动端地址栏收起/展开） */
-  var resizeTimer = null;
-  function refreshTriggers() {
-    if (typeof ScrollTrigger === 'undefined' || !booted) return;
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(function () {
-      ScrollTrigger.refresh();
-    }, 220);
+  // ---------- 启动 ----------
+  resize();
+  window.addEventListener('resize', resize);
+
+  updateClock();
+
+  if (REDUCED) {
+    setInterval(updateClock, 500);
+  } else {
+    requestAnimationFrame(frame);
   }
-
-  window.addEventListener('resize', refreshTriggers);
-  window.addEventListener('orientationchange', function () {
-    setTimeout(refreshTriggers, 320);
-  });
-
-  /* 移动端地址栏高度变化时也刷新 */
-  if (window.visualViewport) {
-    window.visualViewport.addEventListener('resize', refreshTriggers);
-  }
-
 })();
 </script>
 </body>
